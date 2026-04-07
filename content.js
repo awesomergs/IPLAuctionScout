@@ -133,7 +133,7 @@ function buildPanelDOM() {
 
           <!-- Batting -->
           <div id="sp-bat-block">
-            <div class="sp-section-lbl">IPL 2025 · Batting</div>
+            <div class="sp-section-lbl"> Career IPL · Batting</div>
             <div class="sp-stat-grid">
               <div class="sp-stat-box">
                 <div class="sp-sv" id="sp-b-runs">—</div>
@@ -158,7 +158,7 @@ function buildPanelDOM() {
 
           <!-- Bowling -->
           <div id="sp-bowl-block">
-            <div class="sp-section-lbl">IPL 2025 · Bowling</div>
+            <div class="sp-section-lbl">Career IPL · Bowling</div>
             <div class="sp-stat-grid">
               <div class="sp-stat-box">
                 <div class="sp-sv" id="sp-w-wkts">—</div>
@@ -183,7 +183,7 @@ function buildPanelDOM() {
 
           <!-- No IPL data -->
           <div class="sp-nodata" id="sp-nodata" style="display:none">
-            No IPL 2025 stats found yet.
+            No stats found :(
           </div>
 
           <div style="font-size:9px;color:#404050;text-align:right;margin-top:6px">
@@ -390,13 +390,25 @@ function renderPlayer(info, hintRole) {
   g('sp-pmeta').textContent = [safe(info,'country'), safe(info,'battingStyle','')].filter(x => x && x !== '—').join(' · ') || '—';
 
   const stats = Array.isArray(info.stats) ? info.stats : [];
+  const firstBat = stats.find(s => s.fn === 'batting');
+  const firstBowl = stats.find(s => s.fn === 'bowling');
 
-  const iplBat = stats.find(s =>
-    (s.fn||'').toLowerCase().includes('ipl') && (s.type||'').toLowerCase().includes('bat')
-  );
-  const iplBowl = stats.find(s =>
-    (s.fn||'').toLowerCase().includes('ipl') && (s.type||'').toLowerCase().includes('bowl')
-  );
+
+  // CricAPI returns career aggregates only - labelled as IPL or T20
+  // Each row is one stat cell: { fn, matchtype, stat, value }
+  // Collect all IPL cells into a lookup object
+  function collectStats(fn, matchtype) {
+    const rows = stats.filter(s => s.fn === fn && (s.matchtype || '').toLowerCase() === matchtype);
+    const obj = {};
+    rows.forEach(s => { obj[(s.stat || '').trim().toLowerCase()] = (s.value || '').trim(); });
+    return Object.keys(obj).length ? obj : null;
+  }
+
+  const iplBat  = collectStats('batting',  'ipl') || collectStats('batting',  't20');
+  const iplBowl = collectStats('bowling', 'ipl') || collectStats('bowling', 't20');
+
+  console.log('[IPL Scout] iplBat:', JSON.stringify(iplBat));
+  console.log('[IPL Scout] iplBowl:', JSON.stringify(iplBowl));
 
   const showBat  = (role === 'bat' || role === 'wk' || role === 'all');
   const showBowl = (role === 'bowl' || role === 'all');
