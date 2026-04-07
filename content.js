@@ -177,7 +177,7 @@ function buildPanelDOM() {
               <div class="sp-kv"><span class="sp-kk">Matches</span><span class="sp-kv-val" id="sp-w-mat">—</span></div>
               <div class="sp-kv"><span class="sp-kk">Best</span><span class="sp-kv-val" id="sp-w-bbi">—</span></div>
               <div class="sp-kv"><span class="sp-kk">4W / 5W</span><span class="sp-kv-val" id="sp-w-hauls">—</span></div>
-              <div class="sp-kv"><span class="sp-kk">Overs</span><span class="sp-kv-val" id="sp-w-ov">—</span></div>
+              <div class="sp-kv"><span class="sp-kk">Balls</span><span class="sp-kv-val" id="sp-w-ov">—</span></div>
             </div>
           </div>
 
@@ -387,8 +387,21 @@ function renderPlayer(info, hintRole) {
   pill.className = `sp-role-pill ${pillMap[role][1]}`;
 
   g('sp-pname').textContent = info.name || '—';
-  g('sp-pmeta').textContent = [safe(info,'country'), safe(info,'battingStyle','')].filter(x => x && x !== '—').join(' · ') || '—';
 
+  const country = safe(info, 'country');
+  const batStyle = safe(info, 'battingStyle', '');
+  const bowlStyle = safe(info, 'bowlingStyle', '');
+  let styleStr = '';
+  if (role === 'bowl') {
+    styleStr = bowlStyle;
+  } else if (role === 'all') {
+    styleStr = [batStyle, bowlStyle].filter(Boolean).join(' & ');
+  } else {
+    // bat or wk
+    styleStr = batStyle;
+  }
+  g('sp-pmeta').textContent = [country, styleStr].filter(x => x && x !== '—').join(' · ') || '—';
+  
   const stats = Array.isArray(info.stats) ? info.stats : [];
   const firstBat = stats.find(s => s.fn === 'batting');
   const firstBowl = stats.find(s => s.fn === 'bowling');
@@ -424,10 +437,10 @@ function renderPlayer(info, hintRole) {
     srEl.textContent = safe(iplBat, 'sr');
     srEl.className = 'sp-sv ' + (sr >= 150 ? 'good' : sr > 0 && sr < 100 ? 'bad' : 'neutral');
 
-    g('sp-b-mat').textContent    = safe(iplBat, 'mat');
-    g('sp-b-hs').textContent     = safe(iplBat, 'hs');
-    g('sp-b-miles').textContent  = `${safe(iplBat,'50')} / ${safe(iplBat,'100')}`;
-    g('sp-b-bounds').textContent = `${safe(iplBat,'4s')} / ${safe(iplBat,'6s')}`;
+  g('sp-b-mat').textContent    = safe(iplBat, 'm');
+  g('sp-b-hs').textContent     = safe(iplBat, 'hs');
+  g('sp-b-miles').textContent  = `${safe(iplBat,'50s')} / ${safe(iplBat,'100s')}`;
+  g('sp-b-bounds').textContent = `${safe(iplBat,'4s')} / ${safe(iplBat,'6s')}`;
   }
 
   // ---- Bowling ----
@@ -441,10 +454,10 @@ function renderPlayer(info, hintRole) {
     ecoEl.className = 'sp-sv ' + (eco > 0 && eco <= 7.5 ? 'good' : eco >= 10 ? 'bad' : 'neutral');
 
     g('sp-w-avg').textContent    = safe(iplBowl, 'avg');
-    g('sp-w-mat').textContent    = safe(iplBowl, 'mat');
+    g('sp-w-mat').textContent    = safe(iplBowl, 'm');
     g('sp-w-bbi').textContent    = safe(iplBowl, 'bbi');
-    g('sp-w-hauls').textContent  = `${safe(iplBowl,'4w')} / ${safe(iplBowl,'5w')}`;
-    g('sp-w-ov').textContent     = safe(iplBowl, 'ov');
+    g('sp-w-hauls').textContent  = `— / ${safe(iplBowl,'5w')}`;
+    g('sp-w-ov').textContent     = safe(iplBowl, 'b'); 
   }
 
   // ---- No data fallback ----
