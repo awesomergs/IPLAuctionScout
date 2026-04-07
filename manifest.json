@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "IPL Auction Scout",
+  "version": "3.0",
+  "description": "Live IPL player stats injected into 11auction.com",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.11auction.com/*",
+    "https://api.cricapi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.11auction.com/*"],
+      "js": ["content.js"],
+      "css": ["scout.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

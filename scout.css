@@ -1,0 +1,320 @@
+/* ============================================
+   IPL Auction Scout v3 — scout.css
+   All selectors prefixed with #ipl-scout-panel
+   to avoid colliding with 11auction.com styles.
+   ============================================ */
+
+#ipl-scout-panel {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  color: #F0F0F5;
+}
+
+/* ---- Header bar ---- */
+#ipl-scout-panel .sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(232, 197, 71, 0.07);
+  border-bottom: 1px solid rgba(232, 197, 71, 0.15);
+  cursor: default;
+}
+
+#ipl-scout-panel .sp-logo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #E8C547;
+}
+
+#ipl-scout-panel .sp-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #6B6B80;
+}
+
+#ipl-scout-panel .sp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4ADE80;
+  flex-shrink: 0;
+}
+#ipl-scout-panel .sp-dot.loading { background: #E8C547; animation: sp-blink 1s infinite; }
+#ipl-scout-panel .sp-dot.error   { background: #F87171; }
+
+@keyframes sp-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* ---- Search row ---- */
+#ipl-scout-panel .sp-search {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#ipl-scout-panel .sp-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 5px !important;
+  padding: 5px 8px !important;
+  color: #F0F0F5 !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#ipl-scout-panel .sp-input:focus {
+  border-color: rgba(232, 197, 71, 0.35) !important;
+}
+#ipl-scout-panel .sp-input::placeholder { color: #505060 !important; }
+
+#ipl-scout-panel .sp-btn {
+  background: #E8C547 !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 5px !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+  transition: opacity 0.15s;
+}
+#ipl-scout-panel .sp-btn:hover   { opacity: 0.8 !important; }
+#ipl-scout-panel .sp-btn:disabled{ opacity: 0.4 !important; cursor: not-allowed !important; }
+
+/* ---- Body ---- */
+#ipl-scout-panel .sp-body {
+  padding: 10px;
+}
+
+/* ---- States ---- */
+#ipl-scout-panel .sp-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px;
+  text-align: center;
+  color: #6B6B80;
+  font-size: 11px;
+}
+#ipl-scout-panel .sp-state-icon { font-size: 24px; }
+
+/* ---- Spinner ---- */
+#ipl-scout-panel .sp-spinner {
+  width: 22px; height: 22px;
+  border: 2px solid rgba(232,197,71,0.15);
+  border-top-color: #E8C547;
+  border-radius: 50%;
+  animation: sp-spin 0.7s linear infinite;
+}
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+
+/* ---- Player header ---- */
+#ipl-scout-panel .sp-player-hdr {
+  margin-bottom: 8px;
+}
+
+#ipl-scout-panel .sp-role-pill {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+#ipl-scout-panel .rp-bat  { background: rgba(232,197,71,0.12); color: #E8C547;   border: 1px solid rgba(232,197,71,0.25); }
+#ipl-scout-panel .rp-bowl { background: rgba(192,132,252,0.12); color: #C084FC;   border: 1px solid rgba(192,132,252,0.25); }
+#ipl-scout-panel .rp-all  { background: rgba(74,222,128,0.10);  color: #4ADE80;   border: 1px solid rgba(74,222,128,0.22); }
+#ipl-scout-panel .rp-wk   { background: rgba(96,165,250,0.10);  color: #60A5FA;   border: 1px solid rgba(96,165,250,0.22); }
+
+#ipl-scout-panel .sp-pname {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F0F0F5;
+  margin-bottom: 2px;
+}
+
+#ipl-scout-panel .sp-pmeta {
+  font-size: 10px;
+  color: #6B6B80;
+}
+
+/* ---- Divider label ---- */
+#ipl-scout-panel .sp-section-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #505060;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 6px;
+}
+#ipl-scout-panel .sp-section-lbl::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+}
+
+/* ---- Stat grid (3 col) ---- */
+#ipl-scout-panel .sp-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+#ipl-scout-panel .sp-stat-box {
+  background: rgba(255,255,255,0.04);
+  border-radius: 5px;
+  padding: 6px 4px 5px;
+  text-align: center;
+}
+
+#ipl-scout-panel .sp-sv {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  color: #E8C547;
+  margin-bottom: 2px;
+}
+#ipl-scout-panel .sp-sv.neutral { color: #F0F0F5; }
+#ipl-scout-panel .sp-sv.good    { color: #4ADE80; }
+#ipl-scout-panel .sp-sv.bad     { color: #F87171; }
+
+#ipl-scout-panel .sp-sl {
+  font-size: 9px;
+  font-weight: 600;
+  color: #505060;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ---- KV rows ---- */
+#ipl-scout-panel .sp-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 6px;
+}
+
+#ipl-scout-panel .sp-kv {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 11px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+#ipl-scout-panel .sp-kv:last-child,
+#ipl-scout-panel .sp-kv-grid .sp-kv:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+#ipl-scout-panel .sp-kk { color: #6B6B80; }
+#ipl-scout-panel .sp-kv-val { font-weight: 600; color: #D0D0E0; }
+#ipl-scout-panel .sp-kv-val.good { color: #4ADE80; }
+#ipl-scout-panel .sp-kv-val.bad  { color: #F87171; }
+
+/* ---- No stats notice ---- */
+#ipl-scout-panel .sp-nodata {
+  font-size: 10px;
+  color: #505060;
+  text-align: center;
+  padding: 6px 0;
+}
+
+/* ---- Footer ---- */
+#ipl-scout-panel .sp-footer {
+  padding: 5px 10px;
+  font-size: 9px;
+  color: #404050;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#ipl-scout-panel .sp-key-link {
+  cursor: pointer;
+  color: #505060;
+  text-decoration: underline;
+}
+#ipl-scout-panel .sp-key-link:hover { color: #E8C547; }
+
+/* ---- API setup ---- */
+#ipl-scout-panel .sp-setup {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ipl-scout-panel .sp-setup-h {
+  font-size: 13px;
+  font-weight: 700;
+  color: #E8C547;
+}
+#ipl-scout-panel .sp-setup-p {
+  font-size: 10px;
+  color: #6B6B80;
+  line-height: 1.6;
+}
+#ipl-scout-panel .sp-setup-step {
+  background: rgba(255,255,255,0.03);
+  border-left: 2px solid #E8C547;
+  border-radius: 0 4px 4px 0;
+  padding: 6px 8px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #C0C0D0;
+}
+#ipl-scout-panel .sp-setup-step strong { color: #E8C547; }
+
+#ipl-scout-panel .sp-key-inp {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(232,197,71,0.25) !important;
+  border-radius: 4px !important;
+  padding: 6px 8px !important;
+  color: #F0F0F5 !important;
+  font-family: monospace !important;
+  font-size: 11px !important;
+  outline: none !important;
+  width: 100%;
+}
+
+#ipl-scout-panel .sp-save-btn {
+  background: #E8C547 !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 7px !important;
+  width: 100%;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  letter-spacing: 0.5px;
+}
+#ipl-scout-panel .sp-save-btn:hover { opacity: 0.85 !important; }
