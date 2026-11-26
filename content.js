@@ -83,6 +83,18 @@ function buildPanelDOM() {
       </div>
     </div>
 
+    <!-- Watchlist heads-up (filled by room.js) -->
+    <div class="sp-banner" id="sp-banner" style="display:none"></div>
+
+    <!-- Tabs -->
+    <div class="sp-tabs" role="tablist">
+      <button class="sp-tab active" data-pane="sp-pane-player" role="tab">Player</button>
+      <button class="sp-tab" data-pane="sp-pane-room" role="tab">Room</button>
+      <button class="sp-tab" data-pane="sp-pane-watch" role="tab">Watch</button>
+      <button class="sp-tab" data-pane="sp-pane-log" role="tab">Log</button>
+    </div>
+
+    <div class="sp-pane" id="sp-pane-player">
     <!-- API Setup view -->
     <div class="sp-setup" id="sp-setup" style="display:none">
       <div class="sp-setup-h">One-time Setup</div>
@@ -194,10 +206,43 @@ function buildPanelDOM() {
         </div>
       </div>
     </div>
+    </div>
+
+    <!-- Room: purse planner + rivals -->
+    <div class="sp-pane" id="sp-pane-room" style="display:none">
+      <div class="sp-body" id="sp-room-body"></div>
+      <div class="sp-settings">
+        <div class="sp-section-lbl">Settings</div>
+        <label class="sp-field"><span>Your manager name</span>
+          <input class="sp-input" id="sp-set-name" type="text" placeholder="As shown in Teams" autocomplete="off" spellcheck="false"></label>
+        <label class="sp-field"><span>Cheapest player price</span>
+          <input class="sp-input" id="sp-set-min" type="text" placeholder="20 L" autocomplete="off" spellcheck="false"></label>
+        <button class="sp-btn" id="sp-set-save">Save</button>
+      </div>
+    </div>
+
+    <!-- Watchlist -->
+    <div class="sp-pane" id="sp-pane-watch" style="display:none">
+      <div class="sp-search sp-watch-add">
+        <input class="sp-input" id="sp-watch-name" type="text" placeholder="Player name" autocomplete="off" spellcheck="false">
+        <input class="sp-input sp-input-sm" id="sp-watch-target" type="text" placeholder="Max, e.g. 8 Cr" autocomplete="off" spellcheck="false">
+        <button class="sp-btn" id="sp-watch-add">Add</button>
+      </div>
+      <div class="sp-body">
+        <button class="sp-link-btn" id="sp-watch-current">+ Use player on the block</button>
+        <div id="sp-watch-list"></div>
+      </div>
+    </div>
+
+    <!-- Sold / unsold log -->
+    <div class="sp-pane" id="sp-pane-log" style="display:none">
+      <div class="sp-body" id="sp-log-body"></div>
+      <div class="sp-body sp-log-foot"><button class="sp-link-btn" id="sp-log-clear">Clear this room's log</button></div>
+    </div>
 
     <!-- Footer -->
     <div class="sp-footer">
-      <span>IPL Scout v3</span>
+      <span>IPL Scout v3.1</span>
       <span class="sp-key-link" id="sp-key-link">⚙ API Key</span>
     </div>
   `;
@@ -228,6 +273,15 @@ function showMain(state) {
 function showSetup(show) {
   g('sp-setup').style.display = show ? 'flex' : 'none';
   g('sp-main').style.display  = show ? 'none' : 'block';
+}
+
+function showTab(paneId) {
+  document.querySelectorAll('#ipl-scout-panel .sp-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.pane === paneId);
+  });
+  document.querySelectorAll('#ipl-scout-panel .sp-pane').forEach(p => {
+    p.style.display = p.id === paneId ? 'block' : 'none';
+  });
 }
 
 function showError(title, sub) {
@@ -264,9 +318,17 @@ function bootPanel() {
 
   // API key link toggle
   g('sp-key-link').addEventListener('click', () => {
+    showTab('sp-pane-player');
     const showing = g('sp-setup').style.display !== 'none';
     showSetup(!showing);
   });
+
+  // Tabs
+  document.querySelectorAll('#ipl-scout-panel .sp-tab').forEach(tab => {
+    tab.addEventListener('click', () => showTab(tab.dataset.pane));
+  });
+
+  Room.init();
 
   // Search
   g('sp-btn').addEventListener('click', () => fetchPlayer(g('sp-input').value));
@@ -299,8 +361,10 @@ function detectPlayer() {
 
 function startPolling() {
   setInterval(() => {
-    if (!apiKey) return;
+    if (!g('ipl-scout-panel')) return;
     const { name, role } = detectPlayer();
+    Room.tick({ name, role }); // planner, rivals, watchlist, log: no API calls
+    if (!apiKey) return;
     if (name && (name !== lastPlayerName || role !== lastPlayerRole)) {
       lastPlayerName = name;
       lastPlayerRole = role;

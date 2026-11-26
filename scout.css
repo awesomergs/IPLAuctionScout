@@ -318,3 +318,128 @@
   letter-spacing: 0.5px;
 }
 #ipl-scout-panel .sp-save-btn:hover { opacity: 0.85 !important; }
+
+/* ---- Watchlist banner ---- */
+#ipl-scout-panel .sp-banner {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #E8C547;
+  background: rgba(232, 197, 71, 0.12);
+  border-bottom: 1px solid rgba(232, 197, 71, 0.25);
+}
+#ipl-scout-panel .sp-banner.over {
+  color: #F87171;
+  background: rgba(248, 113, 113, 0.12);
+  border-bottom-color: rgba(248, 113, 113, 0.3);
+}
+
+/* ---- Tabs ---- */
+#ipl-scout-panel .sp-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+#ipl-scout-panel .sp-tab {
+  flex: 1;
+  background: none !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 6px 0 5px !important;
+  color: #6B6B80 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer !important;
+}
+#ipl-scout-panel .sp-tab:hover  { color: #C0C0D0 !important; }
+#ipl-scout-panel .sp-tab.active { color: #E8C547 !important; border-bottom-color: #E8C547 !important; }
+
+/* ---- Room / watch / log ---- */
+#ipl-scout-panel #sp-room-body .sp-sv { font-size: 13px; }
+
+#ipl-scout-panel .sp-hint {
+  font-size: 10px;
+  color: #6B6B80;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+#ipl-scout-panel .sp-hint.bad { color: #F87171; }
+
+#ipl-scout-panel .sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+#ipl-scout-panel .sp-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #505060;
+  padding: 2px 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+#ipl-scout-panel .sp-table td {
+  padding: 3px;
+  color: #D0D0E0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+#ipl-scout-panel .sp-table td:first-child {
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ipl-scout-panel .sp-table tr.out td  { color: #505060; }
+#ipl-scout-panel .sp-table tr.lead td { color: #E8C547; }
+
+#ipl-scout-panel .sp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+#ipl-scout-panel .sp-row.live .sp-row-name { color: #E8C547; }
+#ipl-scout-panel .sp-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #D0D0E0;
+}
+#ipl-scout-panel .sp-row-meta { font-size: 10px; color: #6B6B80; white-space: nowrap; }
+
+#ipl-scout-panel .sp-x,
+#ipl-scout-panel .sp-link-btn {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  color: #6B6B80 !important;
+}
+#ipl-scout-panel .sp-x { font-size: 14px !important; line-height: 1; }
+#ipl-scout-panel .sp-x:hover { color: #F87171 !important; }
+#ipl-scout-panel .sp-link-btn { font-size: 10px !important; text-decoration: underline; margin-bottom: 4px; }
+#ipl-scout-panel .sp-link-btn:hover { color: #E8C547 !important; }
+
+#ipl-scout-panel .sp-input-sm { flex: 0 0 72px; }
+#ipl-scout-panel .sp-watch-add { border-bottom: none; padding-bottom: 0; }
+
+#ipl-scout-panel .sp-settings {
+  padding: 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#ipl-scout-panel .sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: #6B6B80;
+}
+#ipl-scout-panel .sp-log-foot { padding-top: 0; }
