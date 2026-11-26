@@ -9,6 +9,8 @@ let apiKey = '';
 let lastPlayerName = '';
 let lastPlayerRole = '';
 let currentRequestId = 0; // used to cancel stale fetches
+const DEBUG = false;
+function log(...args) { if (DEBUG) console.log('[IPL Scout]', ...args); }
 
 // ============================================================
 // STEP 1 — Wait for the right-side panel, then inject scout
@@ -59,7 +61,7 @@ function injectPanel() {
   if (!container) return false;
 
   container.appendChild(buildPanelDOM());
-  console.log('[IPL Scout] Panel injected into right sidebar');
+  log('Panel injected into right sidebar');
   bootPanel();
   return true;
 }
@@ -303,7 +305,7 @@ function startPolling() {
       lastPlayerName = name;
       lastPlayerRole = role;
       if (g('sp-input')) g('sp-input').value = name;
-      console.log(`[IPL Scout] Detected: ${name} (${role})`);
+      log(`Detected: ${name} (${role})`);
       fetchPlayer(name, role);
     }
   }, 1500);
@@ -349,7 +351,7 @@ async function fetchPlayer(name, hintRole) {
     if (iData.status !== 'success') throw new Error(iData.reason || 'Info failed');
 
     if (g('sp-input')) g('sp-input').value = iData.data?.name || name;
-    renderPlayer(iData.data, hintRole || lastPlayerRole);
+    renderPlayer(iData.data, hintRole);
     setStatus('Live', '');
 
   } catch (err) {
@@ -403,9 +405,6 @@ function renderPlayer(info, hintRole) {
   g('sp-pmeta').textContent = [country, styleStr].filter(x => x && x !== '—').join(' · ') || '—';
   
   const stats = Array.isArray(info.stats) ? info.stats : [];
-  const firstBat = stats.find(s => s.fn === 'batting');
-  const firstBowl = stats.find(s => s.fn === 'bowling');
-
 
   // CricAPI returns career aggregates only - labelled as IPL or T20
   // Each row is one stat cell: { fn, matchtype, stat, value }
@@ -419,9 +418,6 @@ function renderPlayer(info, hintRole) {
 
   const iplBat  = collectStats('batting',  'ipl') || collectStats('batting',  't20');
   const iplBowl = collectStats('bowling', 'ipl') || collectStats('bowling', 't20');
-
-  console.log('[IPL Scout] iplBat:', JSON.stringify(iplBat));
-  console.log('[IPL Scout] iplBowl:', JSON.stringify(iplBowl));
 
   const showBat  = (role === 'bat' || role === 'wk' || role === 'all');
   const showBowl = (role === 'bowl' || role === 'all');
@@ -456,7 +452,7 @@ function renderPlayer(info, hintRole) {
     g('sp-w-avg').textContent    = safe(iplBowl, 'avg');
     g('sp-w-mat').textContent    = safe(iplBowl, 'm');
     g('sp-w-bbi').textContent    = safe(iplBowl, 'bbi');
-    g('sp-w-hauls').textContent  = `— / ${safe(iplBowl,'5w')}`;
+    g('sp-w-hauls').textContent  = `${safe(iplBowl,'4w')} / ${safe(iplBowl,'5w')}`;
     g('sp-w-ov').textContent     = safe(iplBowl, 'b'); 
   }
 
@@ -471,7 +467,8 @@ function renderPlayer(info, hintRole) {
 function resolveRole(info, hint) {
   const h = (hint || '').toLowerCase();
   const r = (info?.role || '').toLowerCase();
-  if (h.includes('wicket') || r.includes('wicket')) return 'wk';
+  const isKeeper = s => /wicket|keeper|\bwk\b/.test(s);
+  if (isKeeper(h) || isKeeper(r)) return 'wk';
   if (h.includes('all')    || r.includes('all'))    return 'all';
   if (h.includes('bowl')   || r.includes('bowl'))   return 'bowl';
   return 'bat';
